@@ -35,6 +35,7 @@ function Shell() {
 const router = createHashRouter([
   {
     element: <Shell />,
+    errorElement: <CrashScreen />,
     children: [
       { path: '/', element: <Home /> },
       { path: '/space/new', element: <SpaceEditor /> },
@@ -58,6 +59,28 @@ const router = createHashRouter([
   },
 ]);
 
+/** 화면 오류 때 흰 화면 대신 안내를 보여 준다(내부 오류 메시지는 노출하지 않음) */
+function CrashScreen() {
+  return (
+    <div className="screen">
+      <main className="screen-body crash">
+        <h1>화면을 불러오지 못했어요</h1>
+        <p>저장된 기록은 그대로 있어요. 다시 열어 주세요.</p>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => {
+            location.hash = '#/';
+            location.reload();
+          }}
+        >
+          처음 화면으로
+        </button>
+      </main>
+    </div>
+  );
+}
+
 /** 화면 렌더 오류 시 흰 화면 대신 안내를 보여 준다(내부 오류 메시지는 노출하지 않음) */
 class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -66,24 +89,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
   render() {
     if (!this.state.failed) return this.props.children;
-    return (
-      <div className="screen">
-        <main className="screen-body crash">
-          <h1>화면을 불러오지 못했어요</h1>
-          <p>저장된 기록은 그대로 있어요. 다시 열어 주세요.</p>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => {
-              location.hash = '#/';
-              location.reload();
-            }}
-          >
-            처음 화면으로
-          </button>
-        </main>
-      </div>
-    );
+    return <CrashScreen />;
   }
 }
 

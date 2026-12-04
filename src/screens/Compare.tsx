@@ -11,7 +11,9 @@ import { compareCandidates, MAX_CANDIDATES } from '../domain/comparison';
 import { checkPassage, type PassageBasis, type PassageFacing } from '../domain/passage';
 import { recordComparison } from '../domain/records';
 import { formatLength } from '../domain/units';
+import { logEvent } from '../platform/toss';
 import { useApp } from '../state/store';
+import { maybeRequestReview } from '../storage/review';
 import { dimsText } from './Products';
 
 type PassageMode = 'OFF' | PassageBasis;
@@ -53,6 +55,11 @@ export function Compare() {
     if (!picked.includes(id) && picked.length >= MAX_CANDIDATES) toast(`후보는 ${MAX_CANDIDATES}개까지 고를 수 있어요`);
   }
 
+  function showResults() {
+    setShown(true);
+    void logEvent('comparison_completed');
+  }
+
   async function save(productId: string) {
     if (!measurement || savedIds.includes(productId)) return;
     const product = state.products.find((p) => p.id === productId)!;
@@ -64,6 +71,9 @@ export function Compare() {
     });
     if (ok) setSavedIds((x) => [...x, productId]);
     toast(ok ? '비교 기록을 저장했어요' : '저장하지 못했어요. 다시 시도해 주세요');
+    if (!ok) return;
+    void logEvent('comparison_saved');
+    void maybeRequestReview();
   }
 
   if (state.measurements.length === 0 || state.products.length === 0) {
@@ -83,7 +93,7 @@ export function Compare() {
     <Screen
       footer={
         !shown && (
-          <Button disabled={!measurement || selected.length === 0} onClick={() => setShown(true)}>
+          <Button disabled={!measurement || selected.length === 0} onClick={showResults}>
             {selected.length > 1 ? `후보 ${selected.length}개 비교하기` : '비교하기'}
           </Button>
         )
