@@ -81,9 +81,9 @@ export function Compare() {
       <Screen>
         <Header title="제품 크기 비교" />
         {state.measurements.length === 0 ? (
-          <Empty title="먼저 공간 치수를 기록해 주세요" desc="비교할 자리(예: 냉장고 자리)를 재서 저장하면 제품과 비교할 수 있어요." action={<Button onClick={() => navigate('/')}>공간 등록하러 가기</Button>} />
+          <Empty title="먼저 공간 치수를 기록해 주세요" desc="비교할 자리(예: 냉장고 자리)를 재서 저장하면 제품과 비교할 수 있어요." action={<Button onClick={() => navigate('/quick')}>등록 없이 바로 비교하기</Button>} />
         ) : (
-          <Empty icon="box" title="비교할 제품을 등록해 주세요" desc="제품 설명서에 적힌 크기와 설치 여유를 입력해 주세요." action={<Button onClick={() => navigate('/product/new')}>제품 추가하기</Button>} />
+          <Empty icon="box" title="비교할 제품을 등록해 주세요" desc="제품 설명서에 적힌 크기와 설치 여유를 입력해 주세요." action={<Button onClick={() => navigate(mId ? `/quick?m=${mId}` : '/quick')}>제품 크기만 적고 비교하기</Button>} />
         )}
       </Screen>
     );

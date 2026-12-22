@@ -1,5 +1,5 @@
 // 공간 상세: 측정 대상 목록(대표 치수·출처·측정일·사진 썸네일) + 추가.
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Button, Card, Empty, Header, Notice, OriginBadge, Screen, SectionTitle } from '../components/ui';
 import { SPACE_LABEL, TARGET_LABEL } from '../domain/catalog';
@@ -14,6 +14,7 @@ export function SpaceDetail() {
   const { id } = useParams();
   const { state } = useApp();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const space = state.spaces.find((s) => s.id === id);
 
   if (!space) {
@@ -29,6 +30,8 @@ export function SpaceDetail() {
 
   const items = state.measurements.filter((m) => m.spaceId === space.id).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 
+  const saved = items.find((m) => m.id === params.get('saved') && DIM_KEYS.some((k) => m[k]));
+
   return (
     <Screen footer={<Button onClick={() => navigate(`/space/${space.id}/measure/new`)}>측정 대상 추가하기</Button>}>
       <Header
@@ -39,6 +42,16 @@ export function SpaceDetail() {
           </button>
         }
       />
+      {saved && (
+        <section className="next-step" aria-label="다음 할 일">
+          <p>
+            <strong>{saved.name}</strong> 치수를 저장했어요.
+          </p>
+          <Button icon="scale" onClick={() => navigate(state.products.length > 0 ? `/compare?m=${saved.id}` : `/quick?m=${saved.id}`)}>
+            이 자리에 놓을 제품 비교하기
+          </Button>
+        </section>
+      )}
       <div className="rows">
         <div className="row">
           <span className="row-label">종류</span>

@@ -10,3 +10,9 @@ export function formatDate(isoOrDay: string): string {
   if (!Number.isFinite(d.getTime())) return '—';
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
+
+/** 오늘 날짜 YYYY-MM-DD(기기 시간대) */
+export function today(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
