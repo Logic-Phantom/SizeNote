@@ -4,6 +4,7 @@ import { Component, useEffect, type ReactNode } from 'react';
 import { createHashRouter, Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import { OverlayProvider, useOverlay } from './components/overlay';
 import { Compare } from './screens/Compare';
+import { QuickCompare } from './screens/QuickCompare';
 import { History } from './screens/History';
 import { HistoryDetail } from './screens/HistoryDetail';
 import { Home } from './screens/Home';
@@ -46,6 +47,7 @@ const router = createHashRouter([
       { path: '/products', element: <ProductList /> },
       { path: '/product/new', element: <ProductEditor /> },
       { path: '/product/:id', element: <ProductEditor /> },
+      { path: '/quick', element: <QuickCompare /> },
       { path: '/compare', element: <Compare /> },
       { path: '/history', element: <History /> },
       { path: '/history/:id', element: <HistoryDetail /> },

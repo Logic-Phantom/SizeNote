@@ -28,9 +28,18 @@ export function Home() {
         </h2>
         <p>공간 치수를 저장해 두고 사려는 제품과 비교해 보세요.</p>
       </section>
-      {spaces.length > 0 && (
-        <Button icon="scale" onClick={() => navigate('/compare')}>
-          제품 크기 비교하기
+      {spaces.length > 0 ? (
+        <>
+          <Button icon="scale" onClick={() => navigate('/compare')}>
+            제품 크기 비교하기
+          </Button>
+          <Button variant="soft" onClick={() => navigate('/quick')}>
+            등록 없이 바로 비교하기
+          </Button>
+        </>
+      ) : (
+        <Button icon="scale" onClick={() => navigate('/quick')}>
+          등록 없이 바로 비교하기
         </Button>
       )}
 
@@ -50,7 +59,7 @@ export function Home() {
         <Empty
           title="아직 등록한 공간이 없어요"
           desc={'주방·거실처럼 공간을 먼저 만들고\n냉장고 자리 같은 치수를 기록해 보세요.'}
-          action={<Button onClick={() => navigate('/space/new')}>우리 집 공간 등록하기</Button>}
+          action={<Button variant="soft" onClick={() => navigate('/space/new')}>우리 집 공간 등록하기</Button>}
         />
       ) : (
         spaces.map((s) => (

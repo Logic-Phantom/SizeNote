@@ -14,6 +14,7 @@ import { formatLength, parseLength, toInputText, type Unit } from '../domain/uni
 import { compressPhoto } from '../platform/image';
 import { pickAlbumPhoto, takePhoto, type PhotoResult } from '../platform/toss';
 import { useApp, usePhoto } from '../state/store';
+import { today } from './format';
 import { DIM_LABEL, parseError } from './labels';
 
 const KINDS = Object.keys(TARGET_LABEL) as TargetKind[];
@@ -41,11 +42,6 @@ interface DimDraft {
 function toDraft(v: MeasuredValue | null, unit: Unit): DimDraft {
   return { text: toInputText(v?.mm, unit), origin: v?.origin ?? 'DIRECT', photo: v?.photo ?? null };
 }
-
-const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
 
 export function MeasurementEditor() {
   const { spaceId, id } = useParams();
@@ -180,10 +176,11 @@ export function MeasurementEditor() {
     if (busy || hasError) return;
     setBusy(true);
     const now = new Date();
+    const built = build(now);
     let limit = false;
     const ok = await commit((s) => {
       try {
-        return upsertMeasurement(s, build(now), now);
+        return upsertMeasurement(s, built, now);
       } catch (e) {
         limit = e instanceof LimitError;
         throw e;
@@ -196,7 +193,8 @@ export function MeasurementEditor() {
     }
     saved.current = true;
     toast(existing ? '측정 기록을 고쳤어요' : '측정 기록을 저장했어요');
-    navigate(`/space/${space!.id}`, { replace: true });
+    // 공간 화면에서 방금 잰 자리의 비교로 바로 이어지게 한다
+    navigate(`/space/${space!.id}?saved=${built.id}`, { replace: true });
   }
 
   async function remove() {
