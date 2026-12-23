@@ -137,3 +137,9 @@ docs/          SUPER_PROMPT, DECISIONS, ARCHITECTURE, design/
 - `npm run typecheck` 통과, `npm test` → 7개 파일 **56개 테스트 통과**(새로 `quick` 7개), `npm run build:ait` → `sizenote.ait` 생성
 - 상태: 구현 · 자동 테스트 통과 · 브라우저 확인(PC 크롬 360px, 가로 넘침·콘솔 오류 없음). **미확인**: 토스앱 실기기(숫자 키패드에 가리는 칸이 없는지)
 - 사용자가 할 일: 번들을 콘솔에 올려 휴대폰 QR로 확인한 뒤 검토 요청 여부 결정. 업로드·검토 요청은 하지 않음
+
+### 2026-12-23 — 이벤트 화면 테스트
+- 화면을 실제로 눌러 `comparison_completed`·`comparison_saved`가 정확한 이름으로 한 번씩 나가는지 확인하는 테스트 추가(`event-flow.test.ts`). 이벤트 호출을 지우면 테스트가 실패하는 것도 확인. 화면을 그리려고 개발용 `jsdom`만 더함
+- 이벤트 코드에서 고칠 곳은 찾지 못함. 앱 화면은 바뀌지 않음
+- `npm test` 58개 통과, `npm run build:ait` 통과
+- **미확인**: 토스앱 실기기에서 콘솔까지 도착하는지. 업로드·검토 요청은 하지 않음
